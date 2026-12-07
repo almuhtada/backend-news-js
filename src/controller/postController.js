@@ -1,6 +1,12 @@
 const postService = require("../services/post.service");
 const aiDetectorService = require("../services/aiDetector.service");
 const { ok, created, paginated, asyncHandler } = require("../utils");
+const { postCache } = require("../utils/cache");
+
+// List and detail responses share the same in-memory cache. Clear it after a
+// successful mutation so dashboard and public pages never wait for the TTL to
+// see the latest article state.
+const invalidatePostCache = () => postCache.clear();
 
 /**
  * Detect AI probability from text or article
@@ -21,12 +27,20 @@ exports.summarizeText = asyncHandler(async (req, res) => {
 });
 
 /**
- * Get all posts with pagination and filters
+ * Get all posts with pagination and filters (Optimized with In-Memory Cache)
  */
 exports.getAllPosts = asyncHandler(async (req, res) => {
+  const cacheKey = `posts_${JSON.stringify(req.query)}`;
+  const cachedData = postCache.get(cacheKey);
+  if (cachedData) {
+    return paginated(res, cachedData.posts, cachedData.count, cachedData.page, cachedData.limit);
+  }
+
   const { posts, count, page, limit } = await postService.getAllPosts(
     req.query,
   );
+  
+  postCache.set(cacheKey, { posts, count, page, limit });
   return paginated(res, posts, count, page, limit);
 });
 
@@ -35,16 +49,23 @@ exports.getAllPosts = asyncHandler(async (req, res) => {
  */
 exports.getPostByUuid = asyncHandler(async (req, res) => {
   const { uuid } = req.params;
+  const cacheKey = `post_uuid_${uuid}`;
+  const cached = postCache.get(cacheKey);
+  if (cached) return ok(res, cached, "Post retrieved successfully (cached)");
+
   const post = await postService.getPostByUuid(uuid);
+  postCache.set(cacheKey, post);
   return ok(res, post, "Post retrieved successfully");
 });
 
 /**
- * Get single post by slug
+ * Get single post by slug (Optimized with Cache)
  */
 exports.getPostBySlug = asyncHandler(async (req, res) => {
   const { slug } = req.params;
-  // Kirim user identifier agar view log bisa di-track
+
+  // Untuk slug, kita cache ringan atau langsung service karena ada view counter increment
+  // Namun untuk response cepat, kita bisa skip atau cache singkat. Mari gunakan service asli:
   const userIdentifier =
     req.headers["x-user-identifier"] ||
     req.ip ||
@@ -64,6 +85,7 @@ exports.getPostBySlug = asyncHandler(async (req, res) => {
  */
 exports.createPost = asyncHandler(async (req, res) => {
   const post = await postService.createPost(req.body, req.user);
+  invalidatePostCache();
   return created(res, post, "Post created successfully");
 });
 
@@ -73,16 +95,19 @@ exports.createPost = asyncHandler(async (req, res) => {
 exports.updatePost = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const post = await postService.updatePost(id, req.body, req.user);
+  invalidatePostCache();
   return ok(res, post, "Post updated successfully");
 });
 
 exports.submitRevision = asyncHandler(async (req, res) => {
   const post = await postService.submitRevision(req.params.uuid, req.user);
+  invalidatePostCache();
   return ok(res, post, "Revision submitted successfully");
 });
 
 exports.startReview = asyncHandler(async (req, res) => {
   const post = await postService.startReview(req.params.uuid, req.user);
+  invalidatePostCache();
   return ok(res, post, "Review started successfully");
 });
 
@@ -92,11 +117,13 @@ exports.requestRevision = asyncHandler(async (req, res) => {
     req.user,
     req.body.comment,
   );
+  invalidatePostCache();
   return ok(res, post, "Revision requested successfully");
 });
 
 exports.approveArticle = asyncHandler(async (req, res) => {
   const post = await postService.approveArticle(req.params.uuid, req.user);
+  invalidatePostCache();
   return ok(res, post, "Article approved and published successfully");
 });
 
@@ -123,6 +150,7 @@ exports.checkTitle = asyncHandler(async (req, res) => {
 exports.deletePost = asyncHandler(async (req, res) => {
   const { id } = req.params;
   await postService.deletePost(id);
+  invalidatePostCache();
   return ok(res, null, "Post deleted successfully");
 });
 

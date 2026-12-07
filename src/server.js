@@ -12,6 +12,8 @@ const modules = require("./modules");
 const { APP_NAME, API_VERSION } = require("./shared/constants/app");
 const notFoundHandler = require("./shared/middleware/notFound");
 const errorHandler = require("./shared/middleware/errorHandler");
+const auditLog = require("./middleware/auditLog");
+const { up: migrateAuditLogs } = require("../migrations/create-audit-logs-table");
 
 /* ══════════════════════════════════════════════════════════════════════════════
    APP CONFIGURATION
@@ -66,6 +68,7 @@ app.use(
 );
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
+app.use(auditLog);
 app.use("/uploads", express.static(path.resolve(__dirname, "../uploads")));
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -285,6 +288,10 @@ async function startServer() {
     // Database connection
     process.stdout.write("  \x1b[90m●\x1b[0m Connecting to database... ");
     await sequelize.authenticate();
+    console.log("\x1b[32m✓\x1b[0m");
+
+    process.stdout.write("  \x1b[90m●\x1b[0m Running audit-log migration... ");
+    await migrateAuditLogs();
     console.log("\x1b[32m✓\x1b[0m");
 
     // Model sync

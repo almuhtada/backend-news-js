@@ -8,6 +8,7 @@
     "dev": "nodemon app.js",
     "import:wp": "node scripts/migration/import-wp-sql.js",
     "migrate": "node scripts/migration/migrate-from-wordpress.js",
+    "migrate:audit-logs": "node migrations/create-audit-logs-table.js",
     "migrate:img": "node scripts/migration/migrate-images-to-local.js",
     "migrate:img:dry": "node scripts/migration/migrate-images-to-local.js --dry-run",
     "restore:img": "node scripts/migration/restore-images-from-backup.js",

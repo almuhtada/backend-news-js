@@ -1,6 +1,7 @@
 module.exports = [
   require("./home"),
   require("./auth"),
+  require("./audit-logs"),
   require("./posts"),
   require("./categories"),
   require("./upload"),

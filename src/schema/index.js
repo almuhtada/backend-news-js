@@ -20,6 +20,7 @@ const PostViewLog = require("./postViewLog");
 const UserBookmark = require("./userBookmark");
 const RefreshToken = require("./refreshToken");
 const ArticleActivity = require("./articleActivity");
+const AuditLog = require("./auditLog");
 
 // ========================================
 // Define Relationships
@@ -177,4 +178,5 @@ module.exports = {
   UserBookmark,
   RefreshToken,
   ArticleActivity,
+  AuditLog,
 };

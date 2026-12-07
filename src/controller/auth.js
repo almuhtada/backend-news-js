@@ -15,6 +15,7 @@ const register = asyncHandler(async (req, res) => {
  */
 const login = asyncHandler(async (req, res) => {
   const result = await authService.login(req.body, req);
+  res.locals.auditActor = result.user;
 
   // Alert ke Telegram saat ada login ke panel (admin/editor) agar
   // admin tahu jika ada yang masuk ke akun dari luar.
