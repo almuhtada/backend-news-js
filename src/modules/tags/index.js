@@ -1,9 +1,8 @@
-const router = require('../../routes/tags');
+const router = require("./router");
 
 module.exports = {
-  name: 'Tags',
-  basePath: '/api/tags',
-  description: 'Post Tags',
+  name: "Tags",
+  basePath: "/api/tags",
+  description: "Post Tags",
   router,
 };
-

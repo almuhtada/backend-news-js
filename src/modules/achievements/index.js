@@ -1,9 +1,8 @@
-const router = require('../../routes/achievements');
+const router = require("./router");
 
 module.exports = {
-  name: 'Achievements',
-  basePath: '/api/achievements',
-  description: 'Achievements & Awards',
+  name: "Achievements",
+  basePath: "/api/achievements",
+  description: "Achievements & Awards",
   router,
 };
-

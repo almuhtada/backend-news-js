@@ -5,7 +5,7 @@
  *
  * Tujuan: jika server dibajak/di-gantib, kamu langsung dapat notifikasi.
  */
-const { sendTelegramMessage, escapeHtml } = require("./telegram.service");
+const { sendTelegramMessage, escapeHtml } = require("../utils/telegram.helper");
 const os = require("os");
 
 const APP = process.env.APP_NAME || "Backend";
@@ -13,14 +13,17 @@ const APP = process.env.APP_NAME || "Backend";
 // In-memory store untuk tracking login gagal per IP
 const failedLoginStore = new Map();
 // Cleanup tiap 10 menit
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, data] of failedLoginStore.entries()) {
-    if (now - data.firstAttempt > 10 * 60 * 1000) {
-      failedLoginStore.delete(ip);
+setInterval(
+  () => {
+    const now = Date.now();
+    for (const [ip, data] of failedLoginStore.entries()) {
+      if (now - data.firstAttempt > 10 * 60 * 1000) {
+        failedLoginStore.delete(ip);
+      }
     }
-  }
-}, 10 * 60 * 1000);
+  },
+  10 * 60 * 1000,
+);
 
 /**
  * Helper aman: ambil alamat IP publik dari request.

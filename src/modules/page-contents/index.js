@@ -1,4 +1,4 @@
-const router = require('../../routes/pageContents');
+const router = require('./router');
 
 module.exports = {
   name: 'Page Contents',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'Dynamic Page Contents',
   router,
 };
-

@@ -1,4 +1,4 @@
-const router = require('../../routes/interaction');
+const router = require('./routes');
 
 module.exports = {
   name: 'Interactions',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'Post Likes & Comments',
   router,
 };
-

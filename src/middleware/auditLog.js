@@ -48,8 +48,10 @@ function getAuditContext(req) {
 
   if (resource === "auth") {
     if (target === "login") return { action: "AUTH_LOGIN", entityType: "user" };
-    if (target === "register") return { action: "AUTH_REGISTER", entityType: "user" };
-    if (target === "refresh-token") return { action: "AUTH_REFRESH_TOKEN", entityType: "session" };
+    if (target === "register")
+      return { action: "AUTH_REGISTER", entityType: "user" };
+    if (target === "refresh-token")
+      return { action: "AUTH_REFRESH_TOKEN", entityType: "session" };
   }
 
   if (resource === "posts" && POST_ACTIONS[operation]) {
@@ -57,9 +59,7 @@ function getAuditContext(req) {
   }
 
   const changesPassword = Object.keys(req.body || {}).some((key) =>
-    ["password", "newpassword", "currentpassword"].includes(
-      key.toLowerCase(),
-    ),
+    ["password", "newpassword", "currentpassword"].includes(key.toLowerCase()),
   );
   if (entityType === "user" && changesPassword) {
     return { action: "USER_PASSWORD_CHANGE", entityType };

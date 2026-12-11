@@ -1,4 +1,4 @@
-const router = require('../../routes/moderation');
+const router = require('./routes');
 
 module.exports = {
   name: 'Moderation',

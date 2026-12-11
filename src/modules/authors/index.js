@@ -1,4 +1,4 @@
-const router = require('../../routes/authors');
+const router = require('./router');
 
 module.exports = {
   name: 'Authors',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'Author Profiles',
   router,
 };
-

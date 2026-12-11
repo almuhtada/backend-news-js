@@ -14,7 +14,7 @@ module.exports = [
   require("./users"),
   require("./page-contents"),
   require("./telegram"),
-  require("./telegram").debug,
+  require("./debug"),
   require("./interactions"),
   require("./comments"),
   require("./moderation"),

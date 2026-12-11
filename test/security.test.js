@@ -29,7 +29,7 @@ describe("Security Middleware & Authorization", () => {
 
       expect(res.statusCode).toBe(429);
       expect(res.body.success).toBe(false);
-      expect(res.body.message).toContain("Terlalu banyak permintaan");
+       expect(res.body.message).toContain("Terlalu banyak percobaan");
     });
   });
 });

@@ -13,7 +13,9 @@ const { APP_NAME, API_VERSION } = require("./shared/constants/app");
 const notFoundHandler = require("./shared/middleware/notFound");
 const errorHandler = require("./shared/middleware/errorHandler");
 const auditLog = require("./middleware/auditLog");
-const { up: migrateAuditLogs } = require("../migrations/create-audit-logs-table");
+const {
+  up: migrateAuditLogs,
+} = require("../migrations/create-audit-logs-table");
 
 /* ══════════════════════════════════════════════════════════════════════════════
    APP CONFIGURATION
@@ -182,23 +184,6 @@ app.use(errorHandler);
 /* ══════════════════════════════════════════════════════════════════════════════
    STARTUP BANNER
 ══════════════════════════════════════════════════════════════════════════════ */
-function printBanner() {
-  const banner = `
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│     ███╗   ██╗███████╗██╗    ██╗███████╗     █████╗ ██████╗ ██╗            │
-│     ████╗  ██║██╔════╝██║    ██║██╔════╝    ██╔══██╗██╔══██╗██║            │
-│     ██╔██╗ ██║█████╗  ██║ █╗ ██║███████╗    ███████║██████╔╝██║            │
-│     ██║╚██╗██║██╔══╝  ██║███╗██║╚════██║    ██╔══██║██╔═══╝ ██║            │
-│     ██║ ╚████║███████╗╚███╔███╔╝███████║    ██║  ██║██║     ██║            │
-│     ╚═╝  ╚═══╝╚══════╝ ╚══╝╚══╝ ╚══════╝    ╚═╝  ╚═╝╚═╝     ╚═╝            │
-│                                                                             │
-│                        Al-Muhtada News Backend                              │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘`;
-
-  console.log("\x1b[36m%s\x1b[0m", banner);
-}
 
 function printStartupInfo() {
   const baseUrl = `http://localhost:${PORT}`;
@@ -281,7 +266,6 @@ function printStartupInfo() {
 async function startServer() {
   try {
     console.clear();
-    printBanner();
 
     console.log("\n\x1b[33m⏳ Initializing backend service...\x1b[0m\n");
 

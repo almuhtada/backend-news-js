@@ -1,9 +1,8 @@
-const router = require('../../routes/publications');
+const router = require("./router");
 
 module.exports = {
-  name: 'Publications',
-  basePath: '/api/publications',
-  description: 'Digital Publications',
+  name: "Publications",
+  basePath: "/api/publications",
+  description: "Digital Publications",
   router,
 };
-

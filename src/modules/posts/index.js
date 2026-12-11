@@ -1,4 +1,4 @@
-const router = require('../../routes/posts');
+const router = require('./router');
 
 module.exports = {
   name: 'Posts',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'Blog Posts Management',
   router,
 };
-

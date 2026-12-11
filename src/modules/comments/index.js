@@ -1,9 +1,8 @@
-const router = require('../../routes/comments');
+const router = require('./router');
 
 module.exports = {
-  name: 'Comments',
+  name: 'COMMENTS',
   basePath: '/api/comments',
-  description: 'All Comments Management',
+  
   router,
 };
-

@@ -1,4 +1,4 @@
-const router = require('../../routes/upload');
+const router = require('./router');
 
 module.exports = {
   name: 'Upload',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'File Upload Service',
   router,
 };
-

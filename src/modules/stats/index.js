@@ -1,9 +1,8 @@
-const router = require('../../routes/stats');
+const router = require("./router");
 
 module.exports = {
-  name: 'Statistics',
-  basePath: '/api/stats',
-  description: 'Dashboard Statistics & Analytics',
+  name: "Statistics",
+  basePath: "/api/stats",
+  description: "Dashboard Statistics & Analytics",
   router,
 };
-

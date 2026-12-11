@@ -1,4 +1,4 @@
-const router = require('../../routes/notifications');
+const router = require('./router');
 
 module.exports = {
   name: 'Notifications',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'System Notifications',
   router,
 };
-

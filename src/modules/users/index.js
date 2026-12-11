@@ -1,9 +1,8 @@
-const router = require('../../routes/users');
+const router = require("./routes");
 
 module.exports = {
-  name: 'Users',
-  basePath: '/api/users',
-  description: 'User Management',
+  name: "Users",
+  basePath: "/api/users",
+  description: "User Management",
   router,
 };
-

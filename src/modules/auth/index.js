@@ -1,4 +1,4 @@
-const router = require('../../routes/auth');
+const router = require('./router');
 
 module.exports = {
   name: 'Auth',
@@ -6,4 +6,3 @@ module.exports = {
   description: 'Authentication & Authorization',
   router,
 };
-
